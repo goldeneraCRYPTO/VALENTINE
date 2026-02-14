@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolMates 💘 Crypto Wallet Compatibility</title>
+<meta property="og:title" content="SolMates 💘 Are Your Wallets Compatible?">
+<meta property="og:description" content="Check on-chain compatibility between two Solana wallets. Find your crypto soulmate!">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SolMates 💘 Crypto Wallet Compatibility">
+<meta name="twitter:description" content="I just checked my wallet compatibility! Find your crypto soulmate 👀">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#0a0a0f;color:#fff;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+
+/* Animated gradient bg */
+.bg-gradient{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 50%,#1a0a2e 0%,transparent 50%),radial-gradient(ellipse at 80% 50%,#0a1a2e 0%,transparent 50%),radial-gradient(ellipse at 50% 100%,#2e0a1a 0%,transparent 50%);z-index:0}
+
+/* Floating particles */
+.hearts-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.heart{position:absolute;animation:floatUp linear infinite;opacity:0;filter:blur(0.5px)}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg) scale(0.5);opacity:0}10%{opacity:0.8}50%{opacity:0.6}90%{opacity:0.3}100%{transform:translateY(-10vh) rotate(720deg) scale(1.2);opacity:0}}
+
+/* Pulse glow behind main card */
+.glow-pulse{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,157,0.1),transparent 70%);animation:glowPulse 3s ease-in-out infinite;z-index:0}
+@keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.5}50%{transform:translate(-50%,-50%) scale(1.3);opacity:0.8}}
+
+.container{position:relative;z-index:2;max-width:650px;margin:0 auto;padding:30px 20px;text-align:center}
+
+/* Logo */
+.logo{font-size:3.2em;font-weight:900;margin-bottom:5px;letter-spacing:-2px}
+.logo span.sol{background:linear-gradient(135deg,#9945FF,#14F195);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo span.mates{background:linear-gradient(135deg,#ff6b9d,#ff2d55);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{color:#777;font-size:1.05em;margin-bottom:35px}
+.subtitle em{color:#ff6b9d;font-style:normal}
+
+/* Stats bar */
+.stats-bar{display:flex;justify-content:center;gap:30px;margin-bottom:35px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:1.4em;font-weight:bold;background:linear-gradient(135deg,#9945FF,#14F195);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .lbl{font-size:0.75em;color:#555;text-transform:uppercase;letter-spacing:1px}
+
+/* Form */
+.card{background:rgba(20,20,35,0.8);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.05);border-radius:24px;padding:35px 30px;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.input-group{margin-bottom:18px;text-align:left}
+.input-group label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;font-size:0.9em}
+.label-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.input-group input{width:100%;padding:15px 18px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);border-radius:14px;color:#fff;font-size:0.95em;outline:none;transition:all 0.3s;font-family:monospace}
+.input-group input:focus{border-color:#ff6b9d;box-shadow:0 0 20px rgba(255,107,157,0.15)}
+.input-group input::placeholder{color:#444;font-family:'Segoe UI',system-ui,sans-serif}
+.or-text{color:#333;margin:5px 0;font-size:0.85em}
+
+.btn{width:100%;padding:17px;background:linear-gradient(135deg,#ff6b9d,#c44dff,#9945FF);border:none;border-radius:14px;color:#fff;font-size:1.1em;font-weight:700;cursor:pointer;margin-top:8px;transition:all 0.3s;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transition:left 0.5s}
+.btn:hover::before{left:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,107,157,0.3)}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.btn:active{transform:translateY(0)}
+
+/* Loading */
+.loading{display:none;padding:60px 0}
+.loading-ring{width:80px;height:80px;margin:0 auto 25px;position:relative}
+.loading-ring::before,.loading-ring::after{content:'';position:absolute;border-radius:50%;border:3px solid transparent}
+.loading-ring::before{top:0;left:0;right:0;bottom:0;border-top-color:#ff6b9d;animation:spin 1s linear infinite}
+.loading-ring::after{top:8px;left:8px;right:8px;bottom:8px;border-top-color:#9945FF;animation:spin 0.6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{color:#888;font-size:1em}
+.loading-steps{margin-top:15px;color:#555;font-size:0.85em}
+.loading-steps span{display:block;margin:4px 0;transition:color 0.3s}
+.loading-steps span.done{color:#14F195}
+.loading-steps span.active{color:#ff6b9d}
+
+/* Result */
+.result{display:none}
+.result-header{margin-bottom:25px}
+.compatibility-text{font-size:0.9em;color:#666;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+
+/* Big score */
+.score-container{position:relative;width:200px;height:200px;margin:0 auto 15px}
+.score-container svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 15px var(--glow-color))}
+.score-container circle{fill:none;stroke-width:6}
+.score-container .track{stroke:rgba(255,255,255,0.04)}
+.score-container .bar{stroke-linecap:round;transition:stroke-dashoffset 2s cubic-bezier(0.4,0,0.2,1)}
+.score-number{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.score-number .num{font-size:3.5em;font-weight:900;line-height:1}
+.score-number .pct{font-size:1.2em;font-weight:300;opacity:0.6}
+.score-badge{display:inline-block;padding:6px 20px;border-radius:20px;font-size:0.85em;font-weight:700;letter-spacing:1px;margin-top:5px}
+
+.desc-text{font-size:1.3em;margin:25px 0;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* Breakdown */
+.breakdown{margin:25px 0;text-align:left}
+.breakdown-title{font-size:0.8em;color:#555;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;text-align:center}
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.breakdown-item{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+.breakdown-item .bi-label{font-size:0.85em;color:#888}
+.breakdown-item .bi-value{font-weight:700;font-size:0.95em}
+.bi-good{color:#14F195}
+.bi-mid{color:#ffdd6b}
+.bi-bad{color:#ff4466}
+
+/* Wallet cards */
+.wallets-compare{display:flex;gap:15px;margin:25px 0;flex-wrap:wrap}
+.wallet-card{flex:1;min-width:220px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.wallet-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.wallet-card.w1::before{background:linear-gradient(90deg,#9945FF,#c44dff)}
+.wallet-card.w2::before{background:linear-gradient(90deg,#ff6b9d,#ff2d55)}
+.wc-emoji{font-size:2em;margin-bottom:8px}
+.wc-addr{font-family:monospace;color:#888;font-size:0.8em;margin-bottom:12px;word-break:break-all}
+.wc-stats{display:flex;flex-direction:column;gap:6px}
+.wc-stat{display:flex;justify-content:space-between;font-size:0.85em}
+.wc-stat .label{color:#666}
+.wc-stat .value{font-weight:600}
+.wc-badge{display:inline-block;padding:3px 10px;border-radius:8px;font-size:0.7em;font-weight:700;margin-top:8px;text-transform:uppercase;letter-spacing:0.5px}
+
+.vs-divider{display:flex;align-items:center;font-size:1.8em;padding:0 5px;color:#ff6b9d}
+
+/* Common tokens */
+.common-section{margin:20px 0;padding:15px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:14px}
+.common-title{font-size:0.85em;color:#14F195;font-weight:600;margin-bottom:8px}
+.common-tokens{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.common-token{padding:4px 10px;background:rgba(20,241,149,0.08);border:1px solid rgba(20,241,149,0.15);border-radius:8px;font-size:0.8em;color:#14F195;font-family:monospace}
+.no-common{color:#555;font-size:0.85em}
+
+/* Share section */
+.share-section{margin-top:30px;padding-top:25px;border-top:1px solid rgba(255,255,255,0.05)}
+.share-title{font-size:0.8em;color:#555;text-transform:uppercase;letter-spacing:1px;margin-bottom:15px}
+.share-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{padding:12px 24px;border-radius:12px;border:none;font-size:0.9em;font-weight:600;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px}
+.share-btn:hover{transform:translateY(-2px)}
+.share-twitter{background:#1DA1F2;color:#fff}
+.share-twitter:hover{box-shadow:0 8px 25px rgba(29,161,242,0.3)}
+.share-copy{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.1)}
+.share-copy:hover{background:rgba(255,255,255,0.12)}
+.share-again{background:rgba(255,107,157,0.1);color:#ff6b9d;border:1px solid rgba(255,107,157,0.2)}
+.share-again:hover{background:rgba(255,107,157,0.2)}
+
+/* Leaderboard teaser */
+.leaderboard-tease{margin-top:25px;padding:15px;background:rgba(153,69,255,0.05);border:1px solid rgba(153,69,255,0.1);border-radius:14px}
+.lb-text{font-size:0.85em;color:#9945FF}
+
+/* Footer */
+.footer{margin-top:50px;padding:20px;color:#333;font-size:0.8em}
+.footer a{color:#666;text-decoration:none}
+.footer a:hover{color:#ff6b9d}
+
+/* Burst animation */
+.burst{position:fixed;pointer-events:none;z-index:100}
+.burst span{position:absolute;font-size:24px;animation:burstAnim 1.2s ease-out forwards}
+@keyframes burstAnim{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+
+/* Confetti */
+.confetti{position:fixed;top:-10px;pointer-events:none;z-index:99;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* Responsive */
+@media(max-width:600px){
+  .logo{font-size:2.4em}
+  .breakdown-grid{grid-template-columns:1fr}
+  .wallets-compare{flex-direction:column}
+  .vs-divider{justify-content:center;padding:5px 0}
+  .score-container{width:160px;height:160px}
+  .score-number .num{font-size:2.8em}
+}
+
+/* Error */
+.error{color:#ff4466;margin-top:12px;font-size:0.9em;display:none;padding:10px;background:rgba(255,68,102,0.08);border-radius:10px}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeInUp 0.6s ease forwards}
+.delay-1{animation-delay:0.1s;opacity:0}
+.delay-2{animation-delay:0.2s;opacity:0}
+.delay-3{animation-delay:0.3s;opacity:0}
+.delay-4{animation-delay:0.4s;opacity:0}
+.delay-5{animation-delay:0.5s;opacity:0}
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="glow-pulse"></div>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="container">
+  <div class="logo"><span class="sol">Sol</span><span class="mates">Mates</span> 💘</div>
+  <p class="subtitle">Find out if your Solana wallets are <em>meant to be</em></p>
+  
+  <div class="stats-bar" id="statsBar">
+    <div class="stat"><div class="num" id="totalChecks">2,847</div><div class="lbl">Pairs Checked</div></div>
+    <div class="stat"><div class="num">94%</div><div class="lbl">Found Love</div></div>
+    <div class="stat"><div class="num">💎</div><div class="lbl">Diamond Hands Only</div></div>
+  </div>
+
+  <div class="card" id="formSection">
+    <div class="input-group">
+      <label><span class="label-dot" style="background:linear-gradient(135deg,#9945FF,#c44dff)"></span> Your Wallet</label>
+      <input type="text" id="wallet1" placeholder="Paste Solana address..." maxlength="44" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="input-group">
+      <label><span class="label-dot" style="background:linear-gradient(135deg,#ff6b9d,#ff2d55)"></span> Their Wallet</label>
+      <input type="text" id="wallet2" placeholder="Paste their Solana address..." maxlength="44" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="btn" id="checkBtn" onclick="checkCompatibility()">💘 Check Compatibility</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loading-ring"></div>
+    <p class="loading-text">Analyzing on-chain chemistry...</p>
+    <div class="loading-steps" id="loadingSteps">
+      <span id="step1">◯ Fetching wallet balances</span>
+      <span id="step2">◯ Scanning token portfolios</span>
+      <span id="step3">◯ Finding common holdings</span>
+      <span id="step4">◯ Calculating wallet personality</span>
+      <span id="step5">◯ Computing love algorithm</span>
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-header animate-in">
+      <div class="compatibility-text">Compatibility Score</div>
+    </div>
+    
+    <div class="score-container animate-in delay-1" style="--glow-color:#ff6b9d">
+      <svg viewBox="0 0 120 120">
+        <circle class="track" cx="60" cy="60" r="52"/>
+        <circle class="bar" id="scoreCircle" cx="60" cy="60" r="52" stroke-dasharray="327" stroke-dashoffset="327"/>
+      </svg>
+      <div class="score-number">
+        <div class="num" id="scoreNum" style="color:#ff6b9d">0</div>
+        <div class="pct">%</div>
+      </div>
+    </div>
+    <div class="animate-in delay-2">
+      <span class="score-badge" id="scoreBadge">SOULMATES</span>
+    </div>
+    
+    <p class="desc-text animate-in delay-2" id="desc"></p>
+
+    <div class="wallets-compare animate-in delay-3">
+      <div class="wallet-card w1">
+        <div class="wc-emoji" id="emoji1">💜</div>
+        <div class="wc-addr" id="addr1"></div>
+        <div class="wc-stats">
+          <div class="wc-stat"><span class="label">SOL</span><span class="value" id="bal1"></span></div>
+          <div class="wc-stat"><span class="label">Tokens</span><span class="value" id="tok1"></span></div>
+          <div class="wc-stat"><span class="label">Type</span><span class="value" id="type1"></span></div>
+        </div>
+        <span class="wc-badge" id="badge1"></span>
+      </div>
+      <div class="vs-divider">💕</div>
+      <div class="wallet-card w2">
+        <div class="wc-emoji" id="emoji2">💚</div>
+        <div class="wc-addr" id="addr2"></div>
+        <div class="wc-stats">
+          <div class="wc-stat"><span class="label">SOL</span><span class="value" id="bal2"></span></div>
+          <div class="wc-stat"><span class="label">Tokens</span><span class="value" id="tok2"></span></div>
+          <div class="wc-stat"><span class="label">Type</span><span class="value" id="type2"></span></div>
+        </div>
+        <span class="wc-badge" id="badge2"></span>
+      </div>
+    </div>
+
+    <div class="common-section animate-in delay-3" id="commonSection" style="display:none">
+      <div class="common-title">💕 Tokens You Both Hold</div>
+      <div class="common-tokens" id="commonTokens"></div>
+    </div>
+
+    <div class="breakdown animate-in delay-4">
+      <div class="breakdown-title">Compatibility Breakdown</div>
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+    </div>
+
+    <div class="share-section animate-in delay-5">
+      <div class="share-title">Share Your Results</div>
+      <div class="share-buttons">
+        <button class="share-btn share-twitter" onclick="shareTwitter()">𝕏 Tweet It</button>
+        <button class="share-btn share-copy" onclick="copyLink()">📋 Copy Link</button>
+        <button class="share-btn share-again" onclick="tryAgain()">🔄 Try Again</button>
+      </div>
+    </div>
+
+    <div class="leaderboard-tease animate-in delay-5">
+      <div class="lb-text">🏆 Top match today: <strong>98%</strong> — can you beat it?</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>SolMates 💘 Valentine's 2026</p>
+  </div>
+</div>
+
+<script>
+// Floating hearts
+const bg=document.getElementById('heartsBg');
+const emojis=['💕','💘','💖','💗','❤️','💜','💚','🫶','💎','🚀','✨','🌙','🔥','⭐'];
+for(let i=0;i<30;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(12+Math.random()*28)+'px';
+  h.style.animationDuration=(10+Math.random()*15)+'s';
+  h.style.animationDelay=Math.random()*20+'s';
+  bg.appendChild(h);
+}
+
+// Fake counter increment
+let fakeCount=2847;
+setInterval(()=>{
+  if(Math.random()>0.7){fakeCount+=Math.floor(Math.random()*3)+1;
+  document.getElementById('totalChecks').textContent=fakeCount.toLocaleString();}
+},5000);
+
+// URL params
+window.addEventListener('load',()=>{
+  const p=new URLSearchParams(location.search);
+  if(p.get('w1')&&p.get('w2')){
+    document.getElementById('wallet1').value=p.get('w1');
+    document.getElementById('wallet2').value=p.get('w2');
+    checkCompatibility();
+  }
+});
+
+const RPC='https://api.mainnet-beta.solana.com';
+async function rpc(method,params){
+  const r=await fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+  return(await r.json()).result;
+}
+
+async function getWalletData(addr){
+  const [balRes,tokRes]=await Promise.all([
+    rpc('getBalance',[addr,{commitment:'finalized'}]),
+    rpc('getTokenAccountsByOwner',[addr,{programId:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'},{encoding:'jsonParsed',commitment:'finalized'}])
+  ]);
+  const sol=balRes?balRes.value/1e9:0;
+  const tokenAccounts=tokRes?tokRes.value:[];
+  const tokens=tokenAccounts.length;
+  
+  // Get token mints for common token check
+  const mints=tokenAccounts.map(t=>({
+    mint:t.account.data.parsed.info.mint,
+    amount:parseFloat(t.account.data.parsed.info.tokenAmount.uiAmountString||'0')
+  })).filter(t=>t.amount>0);
+  
+  return{sol,tokens,mints};
+}
+
+function getWalletType(sol,tokens){
+  if(sol>100) return{type:'🐳 Whale',color:'#14F195'};
+  if(sol>10) return{type:'🦈 Shark',color:'#6bddff'};
+  if(sol>1) return{type:'🐬 Dolphin',color:'#9945FF'};
+  if(sol>0.1) return{type:'🐟 Fish',color:'#ffdd6b'};
+  if(sol>0) return{type:'🦐 Shrimp',color:'#ff6b9d'};
+  return{type:'👻 Ghost',color:'#555'};
+}
+
+function getWalletEmoji(sol,tokens){
+  if(sol>100) return'🐳';if(sol>10) return'🦈';if(sol>1) return'🐬';
+  if(tokens>20) return'🎨';if(sol>0.1) return'🐟';return'🦐';
+}
+
+function computeScore(d1,d2){
+  let breakdown={};
+  
+  // 1. Balance harmony (25pts)
+  const maxBal=Math.max(d1.sol,d2.sol,0.001);
+  const balRatio=Math.min(d1.sol,d2.sol)/maxBal;
+  const balScore=Math.round(balRatio*25);
+  breakdown.balance={score:balScore,max:25,label:'Balance Harmony'};
+  
+  // 2. Portfolio diversity match (20pts)
+  const maxTok=Math.max(d1.tokens,d2.tokens,1);
+  const tokRatio=Math.min(d1.tokens,d2.tokens)/maxTok;
+  const tokScore=Math.round(tokRatio*20);
+  breakdown.portfolio={score:tokScore,max:20,label:'Portfolio Match'};
+  
+  // 3. Common tokens (25pts)
+  const mints1=new Set(d1.mints.map(m=>m.mint));
+  const common=d2.mints.filter(m=>mints1.has(m.mint));
+  const commonCount=common.length;
+  const commonScore=Math.min(25,commonCount*5);
+  breakdown.common={score:commonScore,max:25,label:'Common Holdings',count:commonCount};
+  
+  // 4. Activity match (15pts) - both active or both inactive
+  const active1=d1.sol>0.01;
+  const active2=d2.sol>0.01;
+  const actScore=(active1===active2)?15:(active1&&active2)?12:5;
+  breakdown.activity={score:actScore,max:15,label:'Activity Sync'};
+  
+  // 5. Wallet personality (15pts)
+  const type1=getWalletType(d1.sol,d1.tokens);
+  const type2=getWalletType(d2.sol,d2.tokens);
+  const sameType=type1.type===type2.type;
+  const personalityScore=sameType?15:8;
+  breakdown.personality={score:personalityScore,max:15,label:'Personality Match'};
+  
+  const total=balScore+tokScore+commonScore+actScore+personalityScore;
+  return{score:total,breakdown,common:common.map(c=>c.mint),walletTypes:[type1,type2]};
+}
+
+function getResult(score){
+  if(score>=85) return{text:"💎 Diamond bond! You two are crypto soulmates. Same energy, same bags, same moon. Never let go!",badge:"SOULMATES 💎",badgeBg:"rgba(255,107,157,0.15)",badgeColor:"#ff6b9d",ring:"#ff6b9d"};
+  if(score>=70) return{text:"🔥 Major degen energy! Your wallets vibe on the same frequency. A match made in DeFi heaven!",badge:"POWER COUPLE 🔥",badgeBg:"rgba(196,77,255,0.15)",badgeColor:"#c44dff",ring:"#c44dff"};
+  if(score>=55) return{text:"📈 Strong on-chain chemistry! You complete each other's portfolio. One buys the dip, the other holds the line.",badge:"GREAT MATCH 📈",badgeBg:"rgba(255,157,107,0.15)",badgeColor:"#ff9d6b",ring:"#ff9d6b"};
+  if(score>=40) return{text:"🤔 Interesting pair... one's a holder, one's a trader. Opposites attract in crypto too!",badge:"INTERESTING PAIR 🤔",badgeBg:"rgba(255,221,107,0.15)",badgeColor:"#ffdd6b",ring:"#ffdd6b"};
+  if(score>=25) return{text:"💕 Different vibes, but love finds a way. Maybe start with the same memecoin and see where it goes?",badge:"WORK IN PROGRESS 💕",badgeBg:"rgba(107,221,255,0.15)",badgeColor:"#6bddff",ring:"#6bddff"};
+  return{text:"🌊 One's a whale, one's a shrimp — but hey, the ocean connects all! Start small, dream big together.",badge:"IT'S COMPLICATED 🌊",badgeBg:"rgba(20,241,149,0.15)",badgeColor:"#14F195",ring:"#14F195"};
+}
+
+function burst(x,y){
+  const div=document.createElement('div');
+  div.className='burst';div.style.left=x+'px';div.style.top=y+'px';
+  const h=['💕','💘','💖','❤️','💎','✨','🔥','💜','💚','🫶','⭐','🌙'];
+  for(let i=0;i<16;i++){
+    const s=document.createElement('span');
+    s.textContent=h[i%h.length];
+    const a=Math.PI*2*i/16;const dist=80+Math.random()*80;
+    s.style.setProperty('--tx',Math.cos(a)*dist+'px');
+    s.style.setProperty('--ty',Math.sin(a)*dist+'px');
+    s.style.animationDelay=Math.random()*0.3+'s';
+    div.appendChild(s);
+  }
+  document.body.appendChild(div);
+  setTimeout(()=>div.remove(),1500);
+}
+
+function confetti(){
+  const colors=['#ff6b9d','#c44dff','#9945FF','#14F195','#ffdd6b','#ff2d55'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.width=(4+Math.random()*6)+'px';
+    c.style.height=(8+Math.random()*12)+'px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius='2px';
+    c.style.animationDuration=(2+Math.random()*3)+'s';
+    c.style.animationDelay=Math.random()*1.5+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+async function animateStep(n){
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('step'+i);
+    if(i<n){el.textContent='✓ '+el.textContent.slice(2);el.className='done';}
+    else if(i===n){el.className='active';}
+  }
+}
+
+async function checkCompatibility(){
+  const w1=document.getElementById('wallet1').value.trim();
+  const w2=document.getElementById('wallet2').value.trim();
+  const err=document.getElementById('error');
+  
+  if(!w1||!w2){err.textContent='💔 Enter both wallet addresses!';err.style.display='block';return;}
+  if(w1.length<32||w2.length<32){err.textContent='💔 That doesn\'t look like a Solana address...';err.style.display='block';return;}
+  if(w1===w2){err.textContent='💔 Same wallet? Self-love is great but try two different ones!';err.style.display='block';return;}
+  
+  err.style.display='none';
+  document.getElementById('formSection').style.display='none';
+  document.getElementById('statsBar').style.display='none';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('result').style.display='none';
+  
+  // Reset loading steps
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('step'+i);
+    el.className='';
+    el.textContent=['◯ Fetching wallet balances','◯ Scanning token portfolios','◯ Finding common holdings','◯ Calculating wallet personality','◯ Computing love algorithm'][i-1];
+  }
+  
+  try{
+    animateStep(1);
+    const [d1,d2]=await Promise.all([getWalletData(w1),getWalletData(w2)]);
+    
+    animateStep(2);
+    await new Promise(r=>setTimeout(r,400));
+    animateStep(3);
+    await new Promise(r=>setTimeout(r,400));
+    animateStep(4);
+    
+    const {score,breakdown,common,walletTypes}=computeScore(d1,d2);
+    const info=getResult(score);
+    
+    animateStep(5);
+    await new Promise(r=>setTimeout(r,500));
+    
+    // Show result
+    document.getElementById('loading').style.display='none';
+    document.getElementById('result').style.display='block';
+    
+    // Score animation
+    const circle=document.getElementById('scoreCircle');
+    circle.style.stroke=info.ring;
+    document.querySelector('.score-container').style.setProperty('--glow-color',info.ring);
+    setTimeout(()=>{circle.style.strokeDashoffset=327-(327*score/100);},100);
+    
+    let cur=0;
+    const numEl=document.getElementById('scoreNum');
+    numEl.style.color=info.ring;
+    const iv=setInterval(()=>{cur++;numEl.textContent=cur;if(cur>=score)clearInterval(iv);},25);
+    
+    // Badge
+    const badge=document.getElementById('scoreBadge');
+    badge.textContent=info.badge;
+    badge.style.background=info.badgeBg;
+    badge.style.color=info.badgeColor;
+    
+    document.getElementById('desc').textContent=info.text;
+    
+    // Wallet cards
+    const wt1=walletTypes[0],wt2=walletTypes[1];
+    document.getElementById('emoji1').textContent=getWalletEmoji(d1.sol,d1.tokens);
+    document.getElementById('emoji2').textContent=getWalletEmoji(d2.sol,d2.tokens);
+    document.getElementById('addr1').textContent=w1.slice(0,6)+'...'+w1.slice(-4);
+    document.getElementById('addr2').textContent=w2.slice(0,6)+'...'+w2.slice(-4);
+    document.getElementById('bal1').textContent=d1.sol.toFixed(2)+' SOL';
+    document.getElementById('bal2').textContent=d2.sol.toFixed(2)+' SOL';
+    document.getElementById('tok1').textContent=d1.tokens;
+    document.getElementById('tok2').textContent=d2.tokens;
+    document.getElementById('type1').textContent=wt1.type;document.getElementById('type1').style.color=wt1.color;
+    document.getElementById('type2').textContent=wt2.type;document.getElementById('type2').style.color=wt2.color;
+    
+    const b1=document.getElementById('badge1');
+    b1.textContent=wt1.type.split(' ')[1];b1.style.background=wt1.color+'22';b1.style.color=wt1.color;
+    const b2=document.getElementById('badge2');
+    b2.textContent=wt2.type.split(' ')[1];b2.style.background=wt2.color+'22';b2.style.color=wt2.color;
+    
+    // Common tokens
+    const cs=document.getElementById('commonSection');
+    const ct=document.getElementById('commonTokens');
+    if(common.length>0){
+      cs.style.display='block';
+      ct.innerHTML=common.slice(0,10).map(m=>`<span class="common-token">${m.slice(0,4)}...${m.slice(-4)}</span>`).join('');
+      if(common.length>10) ct.innerHTML+=`<span class="common-token">+${common.length-10} more</span>`;
+    } else {
+      cs.style.display='block';
+      ct.innerHTML='<span class="no-common">No common tokens yet... maybe that\'s your first date? 😏</span>';
+    }
+    
+    // Breakdown
+    const grid=document.getElementById('breakdownGrid');
+    grid.innerHTML='';
+    Object.values(breakdown).forEach(b=>{
+      const pct=Math.round(b.score/b.max*100);
+      const cls=pct>=70?'bi-good':pct>=40?'bi-mid':'bi-bad';
+      grid.innerHTML+=`<div class="breakdown-item"><span class="bi-label">${b.label}</span><span class="bi-value ${cls}">${b.score}/${b.max}</span></div>`;
+    });
+    
+    // Effects
+    setTimeout(()=>{burst(window.innerWidth/2,300);confetti();},600);
+    
+    // URL
+    history.replaceState(null,'',`?w1=${w1}&w2=${w2}`);
+    
+    // Increment fake counter
+    fakeCount++;
+    document.getElementById('totalChecks').textContent=fakeCount.toLocaleString();
+    
+  }catch(e){
+    document.getElementById('loading').style.display='none';
+    document.getElementById('formSection').style.display='block';
+    document.getElementById('statsBar').style.display='flex';
+    err.textContent='💔 Couldn\'t fetch wallet data. Double-check the addresses!';
+    err.style.display='block';
+  }
+}
+
+function shareTwitter(){
+  const w1=document.getElementById('wallet1').value.trim();
+  const w2=document.getElementById('wallet2').value.trim();
+  const score=document.getElementById('scoreNum').textContent;
+  const badge=document.getElementById('scoreBadge').textContent;
+  const text=`Just checked our crypto compatibility on SolMates 💘\n\nScore: ${score}% — ${badge}\n\nCheck yours 👀`;
+  const url=`${location.origin}${location.pathname}?w1=${w1}&w2=${w2}`;
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,'_blank');
+}
+
+function copyLink(){
+  navigator.clipboard.writeText(location.href).then(()=>{
+    const btn=event.target;
+    btn.textContent='✅ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy Link',2000);
+  });
+}
+
+function tryAgain(){
+  document.getElementById('result').style.display='none';
+  document.getElementById('formSection').style.display='block';
+  document.getElementById('statsBar').style.display='flex';
+  document.getElementById('wallet1').value='';
+  document.getElementById('wallet2').value='';
+  history.replaceState(null,'',location.pathname);
+}
+
+// Enter key support
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('formSection').style.display!=='none'){
+    checkCompatibility();
+  }
+});
+</script>
+</body>
+</html>
